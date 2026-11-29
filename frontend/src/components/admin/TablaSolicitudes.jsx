@@ -167,8 +167,8 @@ export default function TablaSolicitudes({
                     }}
                     className="cursor-pointer border-b border-border last:border-b-0 transition-colors hover:bg-bg"
                   >
-                    <td className="px-5 py-4 font-semibold text-text">
-                      <Link
+                   <td className="min-w-40 max-w-64 px-5 py-4 font-semibold text-text wrap-anywhere">
+                    <Link
                         to={`/admin/solicitudes/${solicitud.id}`}
                         className="rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                       >
