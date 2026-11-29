@@ -1,6 +1,46 @@
-﻿# S2616 - UrbanFix
+﻿# UrbanFix Solutions | S2616
 
-Marketplace de oficios que conecta clientes con técnicos independientes (plomeros, electricistas, etc.) para gestionar solicitudes de servicio de forma estructurada, evitando la contratación informal por WhatsApp.
+Marketplace de oficios que conecta clientes con técnicos independientes para gestionar solicitudes de mantenimiento y reparación de forma estructurada y trazable.
+
+Proyecto colaborativo desarrollado durante la simulación laboral de Talently Lab.
+
+## Demo oficial — 30/11/2026
+
+| Servicio | Enlace |
+|---|---|
+| Frontend (Vercel) | [Abrir UrbanFix](https://urbanfix-2616-qa.vercel.app/) |
+| Backend (Render) | [API REST](https://s2616-urbanfix.onrender.com/api) |
+| Estado del servidor | [Health check](https://s2616-urbanfix.onrender.com/health) |
+
+Solicitar las credenciales de prueba al equipo por un canal privado. Utilizar datos ficticios.
+
+## Funcionalidades del entorno de demostración
+
+- **Cliente:** registro, inicio de sesión, creación y seguimiento de solicitudes.
+- **Técnico:** consulta de solicitudes disponibles, aceptación, inicio y finalización de servicios.
+- **Administrador:** consulta de solicitudes, gestión de usuarios y control de acceso por roles.
+
+## Stack tecnológico
+
+| Frontend | Backend | Infraestructura |
+|---|---|---|
+| React 19, Vite 8 | Node.js, Express 5 | Vercel, Render |
+| Tailwind CSS 4, React Router 7 | Prisma 7, PostgreSQL | Docker |
+| Axios, Context API | JWT, bcryptjs, Zod | Git, GitHub |
+| pnpm, Oxlint | npm | |
+
+## Estado de entrega
+
+El entorno de demostración cuenta con autenticación real y pruebas funcionales del circuito cliente–técnico–administrador. Las correcciones de acceso por roles y navegación directa están disponibles en dicho entorno; la validación formal de QA (KAN-266, KAN-267 y KAN-268) permanece pendiente. QA debe confirmar también el comportamiento 403 frente a los criterios de redirección originales.
+
+El despliegue de demostración incluye correcciones de integración que pueden no estar incorporadas a `main`. No se afirma que la rama principal reproduzca exactamente el entorno desplegado. Se mantiene el congelamiento de código para la presentación.
+
+## Mejoras y validaciones pendientes
+
+- Telemetría (KAN-234): propuesta post-MVP, pendiente de confirmar el receptor Backend.
+- Estadísticas administrativas: integración con Backend post-MVP; los conteos actuales pueden estar limitados por la paginación.
+- Railway: entorno alternativo pendiente de validación autenticada.
+- Pagos integrados y chat en tiempo real: fuera del alcance del MVP.
 
 <details>
 <summary>📖 Datos del proyecto</summary>
@@ -10,9 +50,9 @@ La contratación de oficios independientes suele ser un caos informal: acuerdos 
 
 ## Solución (MVP)
 Plataforma web tipo SPA que permite:
-- Registro y login con 3 roles: **cliente**, **técnico** y **administrador**.
+- Registro público de clientes y técnicos; inicio de sesión con tres roles: **cliente**, **técnico** y **administrador**.
 - Clientes: crear y gestionar solicitudes de servicio.
-- Técnicos: aceptar o rechazar trabajos.
+- Técnicos: consultar solicitudes, aceptar trabajos e iniciar y finalizar servicios.
 - Administrador: panel básico de gestión.
 - Consumo de API REST.
 - Despliegue en producción.
@@ -35,14 +75,16 @@ Inventario de componentes visuales (tablero Kanban): [COMPONENTES.md](./COMPONEN
 
 ## Integrantes
 
-| ROL | INTEGRANTE/S | CONTACTO |
-|-----|--------------|----------|
-| DATA ANALYST | Matías | matias.h.a.hernandez@gmail.com |
-| BACKEND | Gonzalo, Julián | gonzalocarrillo877@gmail.com, falconjulian2000@gmail.com |
-| FRONTEND | Erika | hevieri.dev@gmail.com |
-| UX/UI | Carina | caricariluna@gmail.com |
-| TESTER QA | Lorena | lorenadelgado.ba@gmail.com |
-| PM | Stefanía | stefania.sanudo@gmail.com |
+| Rol | Integrantes |
+|---|---|
+| Data Analyst | Matías |
+| Backend | Gonzalo, Julián |
+| Frontend | Erika, Cristina Carrizo |
+| UX/UI | Carina |
+| Tester QA | Lorena |
+| PM | Stefanía |
+
+Los contactos y accesos de prueba se comparten por los canales internos del equipo.
 
 </details>
 
@@ -68,7 +110,8 @@ S2616-UrbanFix/
 ```bash
 # Frontend
 cd frontend
-pnpm install
+pnpm install --frozen-lockfile
+cp .env.example .env
 pnpm dev        # http://localhost:5173
 ```
 
@@ -79,9 +122,9 @@ Copiar `.env.example` a `.env`:
 | Variable | Descripción |
 |----------|-------------|
 | `VITE_API_URL` | URL base de la API REST para axios. Default `http://localhost:3001/api` |
-| `VITE_MOCK_AUTH` | `true` (default): auth simulada en el frontend. `false`: login/register/me reales contra la API |
+| `VITE_MOCK_AUTH` | `false`: autenticación real en el entorno de demo. `true`: modo simulado para desarrollo local. Verificar el valor por defecto de la rama utilizada. |
 
-## Arquitectura frontend (Semana 2)
+## Arquitectura frontend (base documentada en Semana 2)
 
 ### Estructura de carpetas
 
@@ -164,11 +207,11 @@ Regla general: si dos componentes no emparentados necesitan el mismo dato, va a 
 
 ### Decisiones tomadas
 
-- **React Router con `createBrowserRouter`**: rutas protegidas por rol con `ProtectedRoute` + `Navigate`; placeholders por página hasta la maquetación de diseño.
-- **AuthContext con mock** (`services/auth.js`): mientras el backend no esté listo, `VITE_MOCK_AUTH=true` simula login/register/me (misma API que la real). El token de la sesión se guarda en `localStorage` (`urbanfix.session`) y el interceptor de axios lo adjunta automáticamente.
+- **React Router con `createBrowserRouter`**: rutas protegidas por rol con `ProtectedRoute` + `Navigate`; la estructura inicial contemplaba placeholders hasta la maquetación de diseño.
+- **AuthContext con mock** (`services/auth.js`): para desarrollo local, `VITE_MOCK_AUTH=true` simula login/register/me (misma API que la real). El token de la sesión se guarda en `localStorage` (`urbanfix.session`) y el interceptor de axios lo adjunta automáticamente.
 - **Tailwind CSS v4** vía plugin `@tailwindcss/vite` (sin `tailwind.config.js`).
 - **Tokens de UX/UI aplicados** (Semana 3): el sistema de diseño base vive en `src/index.css` como `@theme`; los componentes de `components/ui` ya usan los tokens, el foco de 2 px, los 44 px mínimos y la etiqueta visible. **Recibido también el inventario oficial de componentes** (`data/06-inventario-de-componentes.md`).
-- **Pendiente de diseño (UX/UI)**: Home pública, dashboards, detalle de solicitud, tablas de admin (D5–D6), paginación (D9) y sidebar por rol (C03); ya aplicados los listados de cliente/técnico, `SolicitudCard`, `FilterChips`, el menú "Nombre ▾" del navbar y Nueva solicitud. Ver [data/07-pendientes-de-diseno.md](./data/07-pendientes-de-diseno.md) (el avance de implementación está en [COMPONENTES.md](./COMPONENTES.md)).
+- **Registro histórico de pendientes de diseño (UX/UI, Semana 3)**: Home pública, dashboards, detalle de solicitud, tablas de admin (D5–D6), paginación (D9) y sidebar por rol (C03); ya aplicados los listados de cliente/técnico, `SolicitudCard`, `FilterChips`, el menú "Nombre ▾" del navbar y Nueva solicitud. Ver [data/07-pendientes-de-diseno.md](./data/07-pendientes-de-diseno.md) (el avance de implementación está en [COMPONENTES.md](./COMPONENTES.md)).
 
 ## Integración con la API (Semana 3)
 
@@ -181,11 +224,13 @@ El frontend se adaptó al contrato del backend (`backend/docs/API_CONTRACT.md`) 
 - **Errores**: `extractErrorMessage()` lee `error.response.data.error.message` y devuelve un `Error` con mensaje legible para el `ErrorAlert`.
 - **Registro**: envía `{ email, password, nombre, celular?, rol }`, con contraseña mínima de 8 caracteres (zod en el backend). Solo `CLIENTE`/`TECNICO`, igual que el contrato.
 - **Login**: el backend recibe sólo `{ email, password }`; la redirección post-login usa el `role` que devuelve la API. En modo mock sigue existiendo el selector de perfil para probar las rutas por rol.
-- **Falta del lado del backend** (no tocado): levantar Postgres + `prisma migrate` + seed y publicar la API en `:3001` para poder probar el flujo real de punta a punta.
+- **Integración final:** el entorno de demostración utiliza la API real y PostgreSQL. Para desarrollo local, consultar la guía de Backend.
 
 
 ## Backend
 
-> ⚠️ Sección pendiente: el integrante de BACKEND deberá completar aquí la documentación del backend (tecnología, instalación, variables de entorno y cómo levantar la API).
+API REST con Node.js, Express, Prisma y PostgreSQL. Consultar la [guía de Backend](./backend/README.md) y el [contrato de API](./backend/docs/API_CONTRACT.md).
+
+Backend utiliza npm y dispone de `package-lock.json`. Las instrucciones de migraciones, seed y Docker de la guía requieren confirmación del equipo Backend antes de ejecutarse. Configurar `DATABASE_URL`, `PORT`, `JWT_SECRET` y `JWT_EXPIRES_IN` en un archivo local no versionado. No utilizar credenciales ni bases de datos del entorno de demostración para pruebas locales.
 
 </details>
