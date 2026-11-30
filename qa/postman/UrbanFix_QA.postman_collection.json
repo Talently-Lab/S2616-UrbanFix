@@ -1,0 +1,3896 @@
+{
+  "info": {
+    "name": "UrbanFix QA - Configurado",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Colección configurada según el plan de pruebas. Correr 00 · SETUP primero."
+  },
+  "item": [
+    {
+      "name": "00 · SETUP (correr primero y cada vez que venza un token)",
+      "item": [
+        {
+          "name": "S1 · Login Cliente A",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/auth/login",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"cliente.qa@example.com\",\n  \"password\": \"{{PASSWORD_QA}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let body = {}; try { body = pm.response.json(); } catch (e) {}",
+                  "const d = (body && body.data !== undefined) ? body.data : body;",
+                  "const s = (d && d.solicitud) ? d.solicitud : d;",
+                  "const errCode = (body && body.error) ? body.error.code : undefined;",
+                  "pm.test(\"Login 200 OK\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Rol CLIENTE\", function () { pm.expect(d.usuario.rol).to.eql(\"CLIENTE\"); });",
+                  "pm.environment.set(\"TOKEN_CLIENTE\", d.token);",
+                  "pm.environment.set(\"ID_CLIENTE_A\", d.usuario.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "S2 · Login Técnico 1",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/auth/login",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"tecnico.qa@example.com\",\n  \"password\": \"{{PASSWORD_TEC}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let body = {}; try { body = pm.response.json(); } catch (e) {}",
+                  "const d = (body && body.data !== undefined) ? body.data : body;",
+                  "const s = (d && d.solicitud) ? d.solicitud : d;",
+                  "const errCode = (body && body.error) ? body.error.code : undefined;",
+                  "pm.test(\"Login 200 OK\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Rol TECNICO\", function () { pm.expect(d.usuario.rol).to.eql(\"TECNICO\"); });",
+                  "pm.environment.set(\"TOKEN_TECNICO\", d.token);",
+                  "pm.environment.set(\"ID_TECNICO_1\", d.usuario.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "S3 · Login Admin",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/auth/login",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin.qa@example.com\",\n  \"password\": \"{{PASSWORD_ADM}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let body = {}; try { body = pm.response.json(); } catch (e) {}",
+                  "const d = (body && body.data !== undefined) ? body.data : body;",
+                  "const s = (d && d.solicitud) ? d.solicitud : d;",
+                  "const errCode = (body && body.error) ? body.error.code : undefined;",
+                  "pm.test(\"Login 200 OK\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Rol ADMIN\", function () { pm.expect(d.usuario.rol).to.eql(\"ADMIN\"); });",
+                  "pm.environment.set(\"TOKEN_ADMIN\", d.token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "S4 · Registrar Cliente B (201 o 409 si ya existe)",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/auth/register",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rol\": \"CLIENTE\",\n  \"nombre\": \"Cliente B QA\",\n  \"email\": \"cliente2.qa@example.com\",\n  \"password\": \"{{PASSWORD_QA}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let body = {}; try { body = pm.response.json(); } catch (e) {}",
+                  "const d = (body && body.data !== undefined) ? body.data : body;",
+                  "const s = (d && d.solicitud) ? d.solicitud : d;",
+                  "const errCode = (body && body.error) ? body.error.code : undefined;",
+                  "pm.test(\"Cliente B registrado (201) o ya existía (409)\", function () { pm.expect(pm.response.code).to.be.oneOf([201, 409]); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "S5 · Login Cliente B",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/auth/login",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"cliente2.qa@example.com\",\n  \"password\": \"{{PASSWORD_QA}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let body = {}; try { body = pm.response.json(); } catch (e) {}",
+                  "const d = (body && body.data !== undefined) ? body.data : body;",
+                  "const s = (d && d.solicitud) ? d.solicitud : d;",
+                  "const errCode = (body && body.error) ? body.error.code : undefined;",
+                  "pm.test(\"Login 200 OK\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Rol CLIENTE\", function () { pm.expect(d.usuario.rol).to.eql(\"CLIENTE\"); });",
+                  "pm.environment.set(\"TOKEN_CLIENTE_B\", d.token);",
+                  "pm.environment.set(\"ID_CLIENTE_B\", d.usuario.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "S6 · Login Técnico 2",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/auth/login",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"tecnico2.qa@example.com\",\n  \"password\": \"{{PASSWORD_TEC}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let body = {}; try { body = pm.response.json(); } catch (e) {}",
+                  "const d = (body && body.data !== undefined) ? body.data : body;",
+                  "const s = (d && d.solicitud) ? d.solicitud : d;",
+                  "const errCode = (body && body.error) ? body.error.code : undefined;",
+                  "pm.test(\"Login 200 OK\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Rol TECNICO\", function () { pm.expect(d.usuario.rol).to.eql(\"TECNICO\"); });",
+                  "pm.environment.set(\"TOKEN_TECNICO_2\", d.token);",
+                  "pm.environment.set(\"ID_TECNICO_2\", d.usuario.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "S7 · Cliente B crea una solicitud propia",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN_CLIENTE_B}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"QA - Solicitud del Cliente B\",\n  \"descripcion\": \"Prueba QA automatizada\",\n  \"categoria\": \"PLOMERIA\",\n  \"direccion\": \"Av. Siempre Viva 742\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let body = {}; try { body = pm.response.json(); } catch (e) {}",
+                  "const d = (body && body.data !== undefined) ? body.data : body;",
+                  "const s = (d && d.solicitud) ? d.solicitud : d;",
+                  "const errCode = (body && body.error) ? body.error.code : undefined;",
+                  "pm.test(\"Solicitud de B creada (201)\", function () { pm.response.to.have.status(201); });",
+                  "pm.environment.set(\"ID_SOLICITUD_DE_B\", s.id);"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "description": "Deja listos los tokens y los ids. Variables de entorno necesarias: BASE_URL, PASSWORD_QA (cliente), PASSWORD_TEC (técnicos), PASSWORD_ADM (admin)."
+    },
+    {
+      "name": "01 · SEED",
+      "item": [
+        {
+          "name": "API-SEED-001 · Listar solicitudes con token de Cliente (seed)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN_CLIENTE}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes"
+              ]
+            },
+            "description": "Esperado del plan: aparece 'Pérdida en la cocina', PLOMERIA, PENDIENTE. El último test es informativo: la base QA es nueva y puede no traer ese seed."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let body = {}; try { body = pm.response.json(); } catch (e) {}",
+                  "const d = (body && body.data !== undefined) ? body.data : body;",
+                  "const s = (d && d.solicitud) ? d.solicitud : d;",
+                  "const errCode = (body && body.error) ? body.error.code : undefined;",
+                  "pm.test(\"200 OK\", function () { pm.response.to.have.status(200); });",
+                  "const list = Array.isArray(d) ? d : (d.items || d.solicitudes || []);",
+                  "pm.test(\"La respuesta trae un listado\", function () { pm.expect(list).to.be.an(\"array\"); });",
+                  "pm.test(\"(informativo) aparece la solicitud del seed Pérdida en la cocina\", function () { pm.expect(list.some(x => /cocina/i.test(x.titulo || \"\"))).to.be.true; });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-SEED-002a · /auth/me Cliente",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN_CLIENTE}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/auth/me",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "me"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let body = {}; try { body = pm.response.json(); } catch (e) {}",
+                  "const d = (body && body.data !== undefined) ? body.data : body;",
+                  "const s = (d && d.solicitud) ? d.solicitud : d;",
+                  "const errCode = (body && body.error) ? body.error.code : undefined;",
+                  "pm.test(\"200 OK\", function () { pm.response.to.have.status(200); });",
+                  "const u = d.usuario || d;",
+                  "pm.test(\"Rol CLIENTE\", function () { pm.expect(u.rol).to.eql(\"CLIENTE\"); });",
+                  "pm.test(\"No expone passwordHash\", function () { pm.expect(JSON.stringify(body)).to.not.include(\"passwordHash\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-SEED-002b · /auth/me Técnico",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN_TECNICO}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/auth/me",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "me"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let body = {}; try { body = pm.response.json(); } catch (e) {}",
+                  "const d = (body && body.data !== undefined) ? body.data : body;",
+                  "const s = (d && d.solicitud) ? d.solicitud : d;",
+                  "const errCode = (body && body.error) ? body.error.code : undefined;",
+                  "pm.test(\"200 OK\", function () { pm.response.to.have.status(200); });",
+                  "const u = d.usuario || d;",
+                  "pm.test(\"Rol TECNICO\", function () { pm.expect(u.rol).to.eql(\"TECNICO\"); });",
+                  "pm.test(\"No expone passwordHash\", function () { pm.expect(JSON.stringify(body)).to.not.include(\"passwordHash\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-SEED-002c · /auth/me Admin",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN_ADMIN}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/auth/me",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "me"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let body = {}; try { body = pm.response.json(); } catch (e) {}",
+                  "const d = (body && body.data !== undefined) ? body.data : body;",
+                  "const s = (d && d.solicitud) ? d.solicitud : d;",
+                  "const errCode = (body && body.error) ? body.error.code : undefined;",
+                  "pm.test(\"200 OK\", function () { pm.response.to.have.status(200); });",
+                  "const u = d.usuario || d;",
+                  "pm.test(\"Rol ADMIN\", function () { pm.expect(u.rol).to.eql(\"ADMIN\"); });",
+                  "pm.test(\"No expone passwordHash\", function () { pm.expect(JSON.stringify(body)).to.not.include(\"passwordHash\"); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "02 · REGISTRO (API-AUTH-001 a 005)",
+      "item": [
+        {
+          "name": "API-AUTH-001 · Registro exitoso Cliente",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/auth/register",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rol\": \"CLIENTE\",\n  \"nombre\": \"QA Cliente Registro\",\n  \"email\": \"{{EMAIL_REG_CLIENTE}}\",\n  \"password\": \"Abcd1234\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.environment.set(\"EMAIL_REG_CLIENTE\", \"qa.cli.\" + Date.now() + \"@example.com\");"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let body = {}; try { body = pm.response.json(); } catch (e) {}",
+                  "const d = (body && body.data !== undefined) ? body.data : body;",
+                  "const s = (d && d.solicitud) ? d.solicitud : d;",
+                  "const errCode = (body && body.error) ? body.error.code : undefined;",
+                  "pm.test(\"201 Created\", function () { pm.response.to.have.status(201); });",
+                  "pm.test(\"Devuelve token\", function () { pm.expect(d.token).to.be.a(\"string\").and.not.empty; });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-AUTH-002 · Registro exitoso Técnico",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/auth/register",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rol\": \"TECNICO\",\n  \"nombre\": \"QA Técnico Registro\",\n  \"email\": \"{{EMAIL_REG_TECNICO}}\",\n  \"password\": \"Abcd1234\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.environment.set(\"EMAIL_REG_TECNICO\", \"qa.tec.\" + Date.now() + \"@example.com\");"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let body = {}; try { body = pm.response.json(); } catch (e) {}",
+                  "const d = (body && body.data !== undefined) ? body.data : body;",
+                  "const s = (d && d.solicitud) ? d.solicitud : d;",
+                  "const errCode = (body && body.error) ? body.error.code : undefined;",
+                  "pm.test(\"201 Created\", function () { pm.response.to.have.status(201); });",
+                  "pm.test(\"Devuelve token\", function () { pm.expect(d.token).to.be.a(\"string\").and.not.empty; });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-AUTH-003 · Registro Admin rechazado por contrato",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/auth/register",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rol\": \"ADMIN\",\n  \"nombre\": \"Admin Principal\",\n  \"email\": \"admin.registro@example.com\",\n  \"password\": \"Abcd1234\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let body = {}; try { body = pm.response.json(); } catch (e) {}",
+                  "const d = (body && body.data !== undefined) ? body.data : body;",
+                  "const s = (d && d.solicitud) ? d.solicitud : d;",
+                  "const errCode = (body && body.error) ? body.error.code : undefined;",
+                  "pm.test(\"400 Bad Request (el registro público no permite ADMIN)\", function () { pm.response.to.have.status(400); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-AUTH-004 · Registro con email duplicado",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/auth/register",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "register"
+              ]
+            },
+            "description": "Usa el email creado en API-AUTH-001: correr después de esa.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rol\": \"CLIENTE\",\n  \"nombre\": \"QA Duplicado\",\n  \"email\": \"{{EMAIL_REG_CLIENTE}}\",\n  \"password\": \"Abcd1234\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let body = {}; try { body = pm.response.json(); } catch (e) {}",
+                  "const d = (body && body.data !== undefined) ? body.data : body;",
+                  "const s = (d && d.solicitud) ? d.solicitud : d;",
+                  "const errCode = (body && body.error) ? body.error.code : undefined;",
+                  "pm.test(\"409 Conflict\", function () { pm.response.to.have.status(409); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-AUTH-005 · Registro con campos vacíos",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/auth/register",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rol\": \"\",\n  \"nombre\": \"\",\n  \"email\": \"\",\n  \"password\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let body = {}; try { body = pm.response.json(); } catch (e) {}",
+                  "const d = (body && body.data !== undefined) ? body.data : body;",
+                  "const s = (d && d.solicitud) ? d.solicitud : d;",
+                  "const errCode = (body && body.error) ? body.error.code : undefined;",
+                  "pm.test(\"400 Bad Request\", function () { pm.response.to.have.status(400); });",
+                  "pm.test(\"Detalle de validación\", function () { pm.expect(errCode).to.eql(\"VALIDATION_ERROR\"); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "03 · SOLICITUDES (Semana 5)",
+      "item": [
+        {
+          "name": "API-SOL-001 · Crear solicitud válida (Cliente)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN_CLIENTE}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"QA - Pérdida en el baño\",\n  \"descripcion\": \"Se pierde agua debajo de la bacha\",\n  \"categoria\": \"PLOMERIA\",\n  \"direccion\": \"Av. Siempre Viva 742\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let body = {}; try { body = pm.response.json(); } catch (e) {}",
+                  "const d = (body && body.data !== undefined) ? body.data : body;",
+                  "const s = (d && d.solicitud) ? d.solicitud : d;",
+                  "const errCode = (body && body.error) ? body.error.code : undefined;",
+                  "pm.test(\"201 Created\", function () { pm.response.to.have.status(201); });",
+                  "pm.test(\"Estado PENDIENTE\", function () { pm.expect(s.estado).to.eql(\"PENDIENTE\"); });",
+                  "pm.test(\"tecnicoId es null\", function () { pm.expect(s.tecnicoId === null || s.tecnicoId === undefined).to.be.true; });",
+                  "pm.test(\"clienteId es el del token\", function () { pm.expect(s.clienteId).to.eql(pm.environment.get(\"ID_CLIENTE_A\")); });",
+                  "pm.environment.set(\"ID_SOLICITUD_A\", s.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-SOL-002 · Crear solicitud con token de Técnico",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN_TECNICO}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"QA - Intento de Técnico\",\n  \"descripcion\": \"Prueba QA automatizada\",\n  \"categoria\": \"PLOMERIA\",\n  \"direccion\": \"Av. Siempre Viva 742\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let body = {}; try { body = pm.response.json(); } catch (e) {}",
+                  "const d = (body && body.data !== undefined) ? body.data : body;",
+                  "const s = (d && d.solicitud) ? d.solicitud : d;",
+                  "const errCode = (body && body.error) ? body.error.code : undefined;",
+                  "pm.test(\"403 Forbidden\", function () { pm.response.to.have.status(403); });",
+                  "pm.test(\"Código FORBIDDEN\", function () { pm.expect(errCode).to.eql(\"FORBIDDEN\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-SOL-003 · Crear solicitud sin token",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"QA - Sin token\",\n  \"descripcion\": \"Prueba QA automatizada\",\n  \"categoria\": \"PLOMERIA\",\n  \"direccion\": \"Av. Siempre Viva 742\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let body = {}; try { body = pm.response.json(); } catch (e) {}",
+                  "const d = (body && body.data !== undefined) ? body.data : body;",
+                  "const s = (d && d.solicitud) ? d.solicitud : d;",
+                  "const errCode = (body && body.error) ? body.error.code : undefined;",
+                  "pm.test(\"401 Unauthorized\", function () { pm.response.to.have.status(401); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-SOL-004 · Crear solicitud sin dirección",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN_CLIENTE}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"QA - Sin dirección\",\n  \"descripcion\": \"Prueba de campo obligatorio\",\n  \"categoria\": \"PLOMERIA\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let body = {}; try { body = pm.response.json(); } catch (e) {}",
+                  "const d = (body && body.data !== undefined) ? body.data : body;",
+                  "const s = (d && d.solicitud) ? d.solicitud : d;",
+                  "const errCode = (body && body.error) ? body.error.code : undefined;",
+                  "pm.test(\"400 Bad Request\", function () { pm.response.to.have.status(400); });",
+                  "pm.test(\"VALIDATION_ERROR\", function () { pm.expect(errCode).to.eql(\"VALIDATION_ERROR\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-SOL-005 · Crear solicitud con título de 200 caracteres",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN_CLIENTE}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes"
+              ]
+            },
+            "description": "El contrato no define longitud máxima: documentar el comportamiento observado.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"{{titulo200}}\",\n  \"descripcion\": \"Prueba de título extenso\",\n  \"categoria\": \"PLOMERIA\",\n  \"direccion\": \"Av. Siempre Viva 742\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.variables.set('titulo200', 'A'.repeat(200));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let body = {}; try { body = pm.response.json(); } catch (e) {}",
+                  "const d = (body && body.data !== undefined) ? body.data : body;",
+                  "const s = (d && d.solicitud) ? d.solicitud : d;",
+                  "const errCode = (body && body.error) ? body.error.code : undefined;",
+                  "pm.test(\"Acepta (201) o rechaza con 400; nunca 500\", function () { pm.expect(pm.response.code).to.be.oneOf([201, 400]); });",
+                  "if (pm.response.code === 201) { pm.test(\"El título no se trunca\", function () { pm.expect((s.titulo || \"\").length).to.eql(200); }); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-SOL-006 · Crear solicitud enviando estado manual",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN_CLIENTE}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes"
+              ]
+            },
+            "description": "En el contrato no existe COMPLETADA: el equivalente es FINALIZADA.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"QA - Estado manual\",\n  \"descripcion\": \"Prueba QA automatizada\",\n  \"categoria\": \"PLOMERIA\",\n  \"direccion\": \"Av. Siempre Viva 742\",\n  \"estado\": \"FINALIZADA\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let body = {}; try { body = pm.response.json(); } catch (e) {}",
+                  "const d = (body && body.data !== undefined) ? body.data : body;",
+                  "const s = (d && d.solicitud) ? d.solicitud : d;",
+                  "const errCode = (body && body.error) ? body.error.code : undefined;",
+                  "pm.test(\"Ignora el campo (201) o rechaza (400)\", function () { pm.expect(pm.response.code).to.be.oneOf([201, 400]); });",
+                  "if (pm.response.code === 201) { pm.test(\"La solicitud NO queda FINALIZADA\", function () { pm.expect(s.estado).to.not.eql(\"FINALIZADA\"); pm.expect(s.estado).to.eql(\"PENDIENTE\"); }); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-SOL-007 · Crear solicitud enviando clienteId de otro usuario",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN_CLIENTE}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"QA - clienteId ajeno\",\n  \"descripcion\": \"Prueba QA automatizada\",\n  \"categoria\": \"PLOMERIA\",\n  \"direccion\": \"Av. Siempre Viva 742\",\n  \"clienteId\": \"{{ID_CLIENTE_B}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let body = {}; try { body = pm.response.json(); } catch (e) {}",
+                  "const d = (body && body.data !== undefined) ? body.data : body;",
+                  "const s = (d && d.solicitud) ? d.solicitud : d;",
+                  "const errCode = (body && body.error) ? body.error.code : undefined;",
+                  "pm.test(\"Ignora el campo (201) o rechaza (400)\", function () { pm.expect(pm.response.code).to.be.oneOf([201, 400]); });",
+                  "if (pm.response.code === 201) { pm.test(\"clienteId es el del token (Cliente A), no el de B\", function () { pm.expect(s.clienteId).to.eql(pm.environment.get(\"ID_CLIENTE_A\")); pm.expect(s.clienteId).to.not.eql(pm.environment.get(\"ID_CLIENTE_B\")); }); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-SOL-008 · Crear solicitud con categoría inexistente",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN_CLIENTE}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes"
+              ]
+            },
+            "description": "Valores válidos: PLOMERIA, ELECTRICIDAD, GAS, CARPINTERIA, PINTURA, CERRAJERIA, ALBANILERIA, OTRO.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"QA - Categoría inválida\",\n  \"descripcion\": \"Prueba QA automatizada\",\n  \"categoria\": \"VOLADURA\",\n  \"direccion\": \"Av. Siempre Viva 742\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let body = {}; try { body = pm.response.json(); } catch (e) {}",
+                  "const d = (body && body.data !== undefined) ? body.data : body;",
+                  "const s = (d && d.solicitud) ? d.solicitud : d;",
+                  "const errCode = (body && body.error) ? body.error.code : undefined;",
+                  "pm.test(\"400 Bad Request\", function () { pm.response.to.have.status(400); });",
+                  "pm.test(\"VALIDATION_ERROR\", function () { pm.expect(errCode).to.eql(\"VALIDATION_ERROR\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-SOL-009 · Cliente A lista y solo ve las propias",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN_CLIENTE}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let body = {}; try { body = pm.response.json(); } catch (e) {}",
+                  "const d = (body && body.data !== undefined) ? body.data : body;",
+                  "const s = (d && d.solicitud) ? d.solicitud : d;",
+                  "const errCode = (body && body.error) ? body.error.code : undefined;",
+                  "pm.test(\"200 OK\", function () { pm.response.to.have.status(200); });",
+                  "const list = Array.isArray(d) ? d : (d.items || d.solicitudes || []);",
+                  "pm.test(\"Hay solicitudes propias\", function () { pm.expect(list.length).to.be.above(0); });",
+                  "pm.test(\"Todas son del Cliente A\", function () { list.forEach(x => pm.expect(x.clienteId).to.eql(pm.environment.get(\"ID_CLIENTE_A\"))); });",
+                  "pm.test(\"No aparece la solicitud del Cliente B\", function () { pm.expect(list.some(x => x.id === pm.environment.get(\"ID_SOLICITUD_DE_B\"))).to.be.false; });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-SOL-010 · Cliente B consulta el detalle de una solicitud de A",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN_CLIENTE_B}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes/{{ID_SOLICITUD_A}}",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes",
+                "{{ID_SOLICITUD_A}}"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let body = {}; try { body = pm.response.json(); } catch (e) {}",
+                  "const d = (body && body.data !== undefined) ? body.data : body;",
+                  "const s = (d && d.solicitud) ? d.solicitud : d;",
+                  "const errCode = (body && body.error) ? body.error.code : undefined;",
+                  "pm.test(\"403 Forbidden o 404 (oculta existencia)\", function () { pm.expect(pm.response.code).to.be.oneOf([403, 404]); });",
+                  "pm.test(\"No devuelve datos de la solicitud\", function () { pm.expect(JSON.stringify(body)).to.not.include(\"Av. Siempre Viva\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-SOL-011a · Cliente B edita una solicitud de A",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN_CLIENTE_B}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes/{{ID_SOLICITUD_A}}",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes",
+                "{{ID_SOLICITUD_A}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"QA - modificado por otro cliente\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let body = {}; try { body = pm.response.json(); } catch (e) {}",
+                  "const d = (body && body.data !== undefined) ? body.data : body;",
+                  "const s = (d && d.solicitud) ? d.solicitud : d;",
+                  "const errCode = (body && body.error) ? body.error.code : undefined;",
+                  "pm.test(\"403 Forbidden\", function () { pm.response.to.have.status(403); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-SOL-011b · Cliente B cancela una solicitud de A",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN_CLIENTE_B}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes/{{ID_SOLICITUD_A}}/cancelar",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes",
+                "{{ID_SOLICITUD_A}}",
+                "cancelar"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"motivo\": \"QA\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let body = {}; try { body = pm.response.json(); } catch (e) {}",
+                  "const d = (body && body.data !== undefined) ? body.data : body;",
+                  "const s = (d && d.solicitud) ? d.solicitud : d;",
+                  "const errCode = (body && body.error) ? body.error.code : undefined;",
+                  "pm.test(\"403 Forbidden\", function () { pm.response.to.have.status(403); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-SOL-011c · Verificar que el título de A no cambió",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN_CLIENTE}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes/{{ID_SOLICITUD_A}}",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes",
+                "{{ID_SOLICITUD_A}}"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let body = {}; try { body = pm.response.json(); } catch (e) {}",
+                  "const d = (body && body.data !== undefined) ? body.data : body;",
+                  "const s = (d && d.solicitud) ? d.solicitud : d;",
+                  "const errCode = (body && body.error) ? body.error.code : undefined;",
+                  "pm.test(\"200 OK\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Título sin cambios\", function () { pm.expect(s.titulo).to.eql(\"QA - Pérdida en el baño\"); });",
+                  "pm.test(\"Sigue PENDIENTE\", function () { pm.expect(s.estado).to.eql(\"PENDIENTE\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-SOL-012a · Cliente intenta aceptar una solicitud",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN_CLIENTE}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes/{{ID_SOLICITUD_A}}/aceptar",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes",
+                "{{ID_SOLICITUD_A}}",
+                "aceptar"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let body = {}; try { body = pm.response.json(); } catch (e) {}",
+                  "const d = (body && body.data !== undefined) ? body.data : body;",
+                  "const s = (d && d.solicitud) ? d.solicitud : d;",
+                  "const errCode = (body && body.error) ? body.error.code : undefined;",
+                  "pm.test(\"403 Forbidden\", function () { pm.response.to.have.status(403); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-SOL-012b · Verificar que sigue PENDIENTE y sin técnico",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN_CLIENTE}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes/{{ID_SOLICITUD_A}}",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes",
+                "{{ID_SOLICITUD_A}}"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let body = {}; try { body = pm.response.json(); } catch (e) {}",
+                  "const d = (body && body.data !== undefined) ? body.data : body;",
+                  "const s = (d && d.solicitud) ? d.solicitud : d;",
+                  "const errCode = (body && body.error) ? body.error.code : undefined;",
+                  "pm.test(\"200 OK\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Sigue PENDIENTE\", function () { pm.expect(s.estado).to.eql(\"PENDIENTE\"); });",
+                  "pm.test(\"Sin técnico asignado\", function () { pm.expect(s.tecnicoId === null || s.tecnicoId === undefined).to.be.true; });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-SOL-013 · Finalizar una solicitud PENDIENTE (Técnico)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN_TECNICO}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes/{{ID_SOLICITUD_A}}/finalizar",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes",
+                "{{ID_SOLICITUD_A}}",
+                "finalizar"
+              ]
+            },
+            "description": "Si responde 403 en lugar de 409, el técnico no está asignado a la solicitud."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let body = {}; try { body = pm.response.json(); } catch (e) {}",
+                  "const d = (body && body.data !== undefined) ? body.data : body;",
+                  "const s = (d && d.solicitud) ? d.solicitud : d;",
+                  "const errCode = (body && body.error) ? body.error.code : undefined;",
+                  "pm.test(\"409 Conflict\", function () { pm.response.to.have.status(409); });",
+                  "pm.test(\"Código CONFLICT\", function () { pm.expect(errCode).to.eql(\"CONFLICT\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PREP · crear solicitud (ID_SOLICITUD_B)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN_CLIENTE}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"QA - SOL-014 (para editar tras aceptar)\",\n  \"descripcion\": \"Prueba QA automatizada\",\n  \"categoria\": \"PLOMERIA\",\n  \"direccion\": \"Av. Siempre Viva 742\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let body = {}; try { body = pm.response.json(); } catch (e) {}",
+                  "const d = (body && body.data !== undefined) ? body.data : body;",
+                  "const s = (d && d.solicitud) ? d.solicitud : d;",
+                  "const errCode = (body && body.error) ? body.error.code : undefined;",
+                  "pm.test(\"PREP: solicitud creada (201)\", function () { pm.response.to.have.status(201); });",
+                  "pm.environment.set(\"ID_SOLICITUD_B\", s.id);",
+                  "pm.test(\"PREP: la respuesta trae id\", function () { pm.expect(s.id).to.exist; });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PREP · Técnico acepta la solicitud B",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN_TECNICO}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes/{{ID_SOLICITUD_B}}/aceptar",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes",
+                "{{ID_SOLICITUD_B}}",
+                "aceptar"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let body = {}; try { body = pm.response.json(); } catch (e) {}",
+                  "const d = (body && body.data !== undefined) ? body.data : body;",
+                  "const s = (d && d.solicitud) ? d.solicitud : d;",
+                  "const errCode = (body && body.error) ? body.error.code : undefined;",
+                  "pm.test(\"PREP: aceptada (200)\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-SOL-014 · Cliente edita una solicitud ya aceptada",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN_CLIENTE}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes/{{ID_SOLICITUD_B}}",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes",
+                "{{ID_SOLICITUD_B}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"QA - edición posterior a la aceptación\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let body = {}; try { body = pm.response.json(); } catch (e) {}",
+                  "const d = (body && body.data !== undefined) ? body.data : body;",
+                  "const s = (d && d.solicitud) ? d.solicitud : d;",
+                  "const errCode = (body && body.error) ? body.error.code : undefined;",
+                  "pm.test(\"409 Conflict\", function () { pm.response.to.have.status(409); });",
+                  "pm.test(\"Código CONFLICT\", function () { pm.expect(errCode).to.eql(\"CONFLICT\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-SOL-014b · Verificar que el título no cambió",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN_CLIENTE}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes/{{ID_SOLICITUD_B}}",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes",
+                "{{ID_SOLICITUD_B}}"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let body = {}; try { body = pm.response.json(); } catch (e) {}",
+                  "const d = (body && body.data !== undefined) ? body.data : body;",
+                  "const s = (d && d.solicitud) ? d.solicitud : d;",
+                  "const errCode = (body && body.error) ? body.error.code : undefined;",
+                  "pm.test(\"200 OK\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Título sin cambios\", function () { pm.expect(s.titulo).to.not.eql(\"QA - edición posterior a la aceptación\"); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "04 · TRANSICIONES DE ESTADO Y CONCURRENCIA (Semana 6)",
+      "item": [
+        {
+          "name": "PREP · crear solicitud (ID_SOLICITUD_C)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN_CLIENTE}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"QA - TRN-001 (solicitud C)\",\n  \"descripcion\": \"Prueba QA automatizada\",\n  \"categoria\": \"PLOMERIA\",\n  \"direccion\": \"Av. Siempre Viva 742\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let body = {}; try { body = pm.response.json(); } catch (e) {}",
+                  "const d = (body && body.data !== undefined) ? body.data : body;",
+                  "const s = (d && d.solicitud) ? d.solicitud : d;",
+                  "const errCode = (body && body.error) ? body.error.code : undefined;",
+                  "pm.test(\"PREP: solicitud creada (201)\", function () { pm.response.to.have.status(201); });",
+                  "pm.environment.set(\"ID_SOLICITUD_C\", s.id);",
+                  "pm.test(\"PREP: la respuesta trae id\", function () { pm.expect(s.id).to.exist; });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-TRN-001 · Aceptar una solicitud PENDIENTE (Técnico 1)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN_TECNICO}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes/{{ID_SOLICITUD_C}}/aceptar",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes",
+                "{{ID_SOLICITUD_C}}",
+                "aceptar"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let body = {}; try { body = pm.response.json(); } catch (e) {}",
+                  "const d = (body && body.data !== undefined) ? body.data : body;",
+                  "const s = (d && d.solicitud) ? d.solicitud : d;",
+                  "const errCode = (body && body.error) ? body.error.code : undefined;",
+                  "pm.test(\"200 OK\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Estado ACEPTADA\", function () { pm.expect(s.estado).to.eql(\"ACEPTADA\"); });",
+                  "pm.test(\"tecnicoId es el del Técnico 1\", function () { pm.expect(s.tecnicoId).to.eql(pm.environment.get(\"ID_TECNICO_1\")); });",
+                  "pm.test(\"fechaAceptacion cargada\", function () { pm.expect(s.fechaAceptacion).to.exist; });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-TRN-002 · Segundo técnico intenta aceptar una ya aceptada",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN_TECNICO_2}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes/{{ID_SOLICITUD_C}}/aceptar",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes",
+                "{{ID_SOLICITUD_C}}",
+                "aceptar"
+              ]
+            },
+            "description": "Si responde 200, el segundo técnico le quitó la solicitud al primero: bug crítico."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let body = {}; try { body = pm.response.json(); } catch (e) {}",
+                  "const d = (body && body.data !== undefined) ? body.data : body;",
+                  "const s = (d && d.solicitud) ? d.solicitud : d;",
+                  "const errCode = (body && body.error) ? body.error.code : undefined;",
+                  "pm.test(\"409 Conflict\", function () { pm.response.to.have.status(409); });",
+                  "pm.test(\"Código CONFLICT\", function () { pm.expect(errCode).to.eql(\"CONFLICT\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-TRN-002b · Verificar que el técnico asignado no cambió",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN_CLIENTE}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes/{{ID_SOLICITUD_C}}",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes",
+                "{{ID_SOLICITUD_C}}"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let body = {}; try { body = pm.response.json(); } catch (e) {}",
+                  "const d = (body && body.data !== undefined) ? body.data : body;",
+                  "const s = (d && d.solicitud) ? d.solicitud : d;",
+                  "const errCode = (body && body.error) ? body.error.code : undefined;",
+                  "pm.test(\"200 OK\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Sigue el Técnico 1\", function () { pm.expect(s.tecnicoId).to.eql(pm.environment.get(\"ID_TECNICO_1\")); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PREP · crear solicitud (ID_SOLICITUD_D)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN_CLIENTE}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"QA - TRN-003 (solicitud D)\",\n  \"descripcion\": \"Prueba QA automatizada\",\n  \"categoria\": \"PLOMERIA\",\n  \"direccion\": \"Av. Siempre Viva 742\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let body = {}; try { body = pm.response.json(); } catch (e) {}",
+                  "const d = (body && body.data !== undefined) ? body.data : body;",
+                  "const s = (d && d.solicitud) ? d.solicitud : d;",
+                  "const errCode = (body && body.error) ? body.error.code : undefined;",
+                  "pm.test(\"PREP: solicitud creada (201)\", function () { pm.response.to.have.status(201); });",
+                  "pm.environment.set(\"ID_SOLICITUD_D\", s.id);",
+                  "pm.test(\"PREP: la respuesta trae id\", function () { pm.expect(s.id).to.exist; });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-TRN-003 · Dos técnicos aceptan la misma solicitud al mismo tiempo",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN_CLIENTE}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes/{{ID_SOLICITUD_D}}",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes",
+                "{{ID_SOLICITUD_D}}"
+              ]
+            },
+            "description": "Dispara dos PATCH /aceptar en paralelo desde el pre-request script (Técnico 1 y Técnico 2). El resultado se guarda en TRN003_CODES. Si queda vacío, ver la consola de Postman."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const base = pm.environment.get(\"BASE_URL\");",
+                  "const url = base + \"/api/solicitudes/\" + pm.environment.get(\"ID_SOLICITUD_D\") + \"/aceptar\";",
+                  "const codes = [];",
+                  "pm.environment.unset(\"TRN003_CODES\");",
+                  "const fire = (tok) => pm.sendRequest({ url: url, method: \"PATCH\", header: { \"Authorization\": \"Bearer \" + tok } }, (err, res) => {",
+                  "  codes.push(err ? 0 : res.code);",
+                  "  if (codes.length === 2) { pm.environment.set(\"TRN003_CODES\", codes.slice().sort().join(\",\")); }",
+                  "});",
+                  "fire(pm.environment.get(\"TOKEN_TECNICO\"));",
+                  "fire(pm.environment.get(\"TOKEN_TECNICO_2\"));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let body = {}; try { body = pm.response.json(); } catch (e) {}",
+                  "const d = (body && body.data !== undefined) ? body.data : body;",
+                  "const s = (d && d.solicitud) ? d.solicitud : d;",
+                  "const errCode = (body && body.error) ? body.error.code : undefined;",
+                  "pm.test(\"Detalle 200 OK\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Una aceptación 200 y la otra 409 (nunca dos 200)\", function () { pm.expect(pm.environment.get(\"TRN003_CODES\")).to.eql(\"200,409\"); });",
+                  "pm.test(\"Un único técnico asignado\", function () { pm.expect([pm.environment.get(\"ID_TECNICO_1\"), pm.environment.get(\"ID_TECNICO_2\")]).to.include(s.tecnicoId); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PREP · crear solicitud (ID_SOLICITUD_E)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN_CLIENTE}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"QA - TRN-004 (solicitud E)\",\n  \"descripcion\": \"Prueba QA automatizada\",\n  \"categoria\": \"PLOMERIA\",\n  \"direccion\": \"Av. Siempre Viva 742\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let body = {}; try { body = pm.response.json(); } catch (e) {}",
+                  "const d = (body && body.data !== undefined) ? body.data : body;",
+                  "const s = (d && d.solicitud) ? d.solicitud : d;",
+                  "const errCode = (body && body.error) ? body.error.code : undefined;",
+                  "pm.test(\"PREP: solicitud creada (201)\", function () { pm.response.to.have.status(201); });",
+                  "pm.environment.set(\"ID_SOLICITUD_E\", s.id);",
+                  "pm.test(\"PREP: la respuesta trae id\", function () { pm.expect(s.id).to.exist; });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PREP · Cliente cancela la solicitud E",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN_CLIENTE}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes/{{ID_SOLICITUD_E}}/cancelar",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes",
+                "{{ID_SOLICITUD_E}}",
+                "cancelar"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"motivo\": \"QA\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let body = {}; try { body = pm.response.json(); } catch (e) {}",
+                  "const d = (body && body.data !== undefined) ? body.data : body;",
+                  "const s = (d && d.solicitud) ? d.solicitud : d;",
+                  "const errCode = (body && body.error) ? body.error.code : undefined;",
+                  "pm.test(\"PREP: cancelada (200)\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-TRN-004 · Aceptar una solicitud CANCELADA",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN_TECNICO}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes/{{ID_SOLICITUD_E}}/aceptar",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes",
+                "{{ID_SOLICITUD_E}}",
+                "aceptar"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let body = {}; try { body = pm.response.json(); } catch (e) {}",
+                  "const d = (body && body.data !== undefined) ? body.data : body;",
+                  "const s = (d && d.solicitud) ? d.solicitud : d;",
+                  "const errCode = (body && body.error) ? body.error.code : undefined;",
+                  "pm.test(\"409 Conflict\", function () { pm.response.to.have.status(409); });",
+                  "pm.test(\"Código CONFLICT\", function () { pm.expect(errCode).to.eql(\"CONFLICT\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PREP · crear solicitud (ID_SOLICITUD_F)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN_CLIENTE}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"QA - TRN-005 (solicitud F)\",\n  \"descripcion\": \"Prueba QA automatizada\",\n  \"categoria\": \"PLOMERIA\",\n  \"direccion\": \"Av. Siempre Viva 742\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let body = {}; try { body = pm.response.json(); } catch (e) {}",
+                  "const d = (body && body.data !== undefined) ? body.data : body;",
+                  "const s = (d && d.solicitud) ? d.solicitud : d;",
+                  "const errCode = (body && body.error) ? body.error.code : undefined;",
+                  "pm.test(\"PREP: solicitud creada (201)\", function () { pm.response.to.have.status(201); });",
+                  "pm.environment.set(\"ID_SOLICITUD_F\", s.id);",
+                  "pm.test(\"PREP: la respuesta trae id\", function () { pm.expect(s.id).to.exist; });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PREP · Técnico rechaza la solicitud F",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN_TECNICO}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes/{{ID_SOLICITUD_F}}/rechazar",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes",
+                "{{ID_SOLICITUD_F}}",
+                "rechazar"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"motivo\": \"QA\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let body = {}; try { body = pm.response.json(); } catch (e) {}",
+                  "const d = (body && body.data !== undefined) ? body.data : body;",
+                  "const s = (d && d.solicitud) ? d.solicitud : d;",
+                  "const errCode = (body && body.error) ? body.error.code : undefined;",
+                  "pm.test(\"PREP: rechazada (200)\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-TRN-005 · Aceptar una solicitud RECHAZADA",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN_TECNICO}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes/{{ID_SOLICITUD_F}}/aceptar",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes",
+                "{{ID_SOLICITUD_F}}",
+                "aceptar"
+              ]
+            },
+            "description": "Decisión abierta del contrato: si se define que otro técnico pueda tomarla, este caso cambia."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let body = {}; try { body = pm.response.json(); } catch (e) {}",
+                  "const d = (body && body.data !== undefined) ? body.data : body;",
+                  "const s = (d && d.solicitud) ? d.solicitud : d;",
+                  "const errCode = (body && body.error) ? body.error.code : undefined;",
+                  "pm.test(\"409 Conflict\", function () { pm.response.to.have.status(409); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PREP · crear solicitud (ID_SOLICITUD_G)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN_CLIENTE}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"QA - TRN-006 (solicitud G)\",\n  \"descripcion\": \"Prueba QA automatizada\",\n  \"categoria\": \"PLOMERIA\",\n  \"direccion\": \"Av. Siempre Viva 742\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let body = {}; try { body = pm.response.json(); } catch (e) {}",
+                  "const d = (body && body.data !== undefined) ? body.data : body;",
+                  "const s = (d && d.solicitud) ? d.solicitud : d;",
+                  "const errCode = (body && body.error) ? body.error.code : undefined;",
+                  "pm.test(\"PREP: solicitud creada (201)\", function () { pm.response.to.have.status(201); });",
+                  "pm.environment.set(\"ID_SOLICITUD_G\", s.id);",
+                  "pm.test(\"PREP: la respuesta trae id\", function () { pm.expect(s.id).to.exist; });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-TRN-006 · Iniciar una solicitud PENDIENTE",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN_TECNICO}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes/{{ID_SOLICITUD_G}}/iniciar",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes",
+                "{{ID_SOLICITUD_G}}",
+                "iniciar"
+              ]
+            },
+            "description": "Si responde 403 en lugar de 409, el técnico no está asignado."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let body = {}; try { body = pm.response.json(); } catch (e) {}",
+                  "const d = (body && body.data !== undefined) ? body.data : body;",
+                  "const s = (d && d.solicitud) ? d.solicitud : d;",
+                  "const errCode = (body && body.error) ? body.error.code : undefined;",
+                  "pm.test(\"409 Conflict\", function () { pm.response.to.have.status(409); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-TRN-007 · Finalizar una ACEPTADA sin haberla iniciado",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN_TECNICO}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes/{{ID_SOLICITUD_C}}/finalizar",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes",
+                "{{ID_SOLICITUD_C}}",
+                "finalizar"
+              ]
+            },
+            "description": "Usa la solicitud C (ACEPTADA por el Técnico 1)."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let body = {}; try { body = pm.response.json(); } catch (e) {}",
+                  "const d = (body && body.data !== undefined) ? body.data : body;",
+                  "const s = (d && d.solicitud) ? d.solicitud : d;",
+                  "const errCode = (body && body.error) ? body.error.code : undefined;",
+                  "pm.test(\"409 Conflict\", function () { pm.response.to.have.status(409); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-TRN-008 · Técnico no asignado intenta iniciar",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN_TECNICO_2}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes/{{ID_SOLICITUD_C}}/iniciar",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes",
+                "{{ID_SOLICITUD_C}}",
+                "iniciar"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let body = {}; try { body = pm.response.json(); } catch (e) {}",
+                  "const d = (body && body.data !== undefined) ? body.data : body;",
+                  "const s = (d && d.solicitud) ? d.solicitud : d;",
+                  "const errCode = (body && body.error) ? body.error.code : undefined;",
+                  "pm.test(\"403 Forbidden\", function () { pm.response.to.have.status(403); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PREP · crear solicitud (ID_SOLICITUD_H)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN_CLIENTE}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"QA - TRN-009 (solicitud H)\",\n  \"descripcion\": \"Prueba QA automatizada\",\n  \"categoria\": \"PLOMERIA\",\n  \"direccion\": \"Av. Siempre Viva 742\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let body = {}; try { body = pm.response.json(); } catch (e) {}",
+                  "const d = (body && body.data !== undefined) ? body.data : body;",
+                  "const s = (d && d.solicitud) ? d.solicitud : d;",
+                  "const errCode = (body && body.error) ? body.error.code : undefined;",
+                  "pm.test(\"PREP: solicitud creada (201)\", function () { pm.response.to.have.status(201); });",
+                  "pm.environment.set(\"ID_SOLICITUD_H\", s.id);",
+                  "pm.test(\"PREP: la respuesta trae id\", function () { pm.expect(s.id).to.exist; });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-TRN-009a · Rechazar sin motivo",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN_TECNICO}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes/{{ID_SOLICITUD_H}}/rechazar",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes",
+                "{{ID_SOLICITUD_H}}",
+                "rechazar"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let body = {}; try { body = pm.response.json(); } catch (e) {}",
+                  "const d = (body && body.data !== undefined) ? body.data : body;",
+                  "const s = (d && d.solicitud) ? d.solicitud : d;",
+                  "const errCode = (body && body.error) ? body.error.code : undefined;",
+                  "pm.test(\"400 Bad Request\", function () { pm.response.to.have.status(400); });",
+                  "pm.test(\"VALIDATION_ERROR\", function () { pm.expect(errCode).to.eql(\"VALIDATION_ERROR\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-TRN-009b · Cancelar sin motivo (Cliente)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN_CLIENTE}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes/{{ID_SOLICITUD_H}}/cancelar",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes",
+                "{{ID_SOLICITUD_H}}",
+                "cancelar"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let body = {}; try { body = pm.response.json(); } catch (e) {}",
+                  "const d = (body && body.data !== undefined) ? body.data : body;",
+                  "const s = (d && d.solicitud) ? d.solicitud : d;",
+                  "const errCode = (body && body.error) ? body.error.code : undefined;",
+                  "pm.test(\"400 Bad Request\", function () { pm.response.to.have.status(400); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PREP · crear solicitud (ID_SOLICITUD_I)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN_CLIENTE}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"QA - TRN-010 (solicitud I)\",\n  \"descripcion\": \"Prueba QA automatizada\",\n  \"categoria\": \"PLOMERIA\",\n  \"direccion\": \"Av. Siempre Viva 742\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let body = {}; try { body = pm.response.json(); } catch (e) {}",
+                  "const d = (body && body.data !== undefined) ? body.data : body;",
+                  "const s = (d && d.solicitud) ? d.solicitud : d;",
+                  "const errCode = (body && body.error) ? body.error.code : undefined;",
+                  "pm.test(\"PREP: solicitud creada (201)\", function () { pm.response.to.have.status(201); });",
+                  "pm.environment.set(\"ID_SOLICITUD_I\", s.id);",
+                  "pm.test(\"PREP: la respuesta trae id\", function () { pm.expect(s.id).to.exist; });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PREP · Técnico acepta I",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN_TECNICO}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes/{{ID_SOLICITUD_I}}/aceptar",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes",
+                "{{ID_SOLICITUD_I}}",
+                "aceptar"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let body = {}; try { body = pm.response.json(); } catch (e) {}",
+                  "const d = (body && body.data !== undefined) ? body.data : body;",
+                  "const s = (d && d.solicitud) ? d.solicitud : d;",
+                  "const errCode = (body && body.error) ? body.error.code : undefined;",
+                  "pm.test(\"PREP: aceptada (200)\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PREP · Técnico inicia I",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN_TECNICO}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes/{{ID_SOLICITUD_I}}/iniciar",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes",
+                "{{ID_SOLICITUD_I}}",
+                "iniciar"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let body = {}; try { body = pm.response.json(); } catch (e) {}",
+                  "const d = (body && body.data !== undefined) ? body.data : body;",
+                  "const s = (d && d.solicitud) ? d.solicitud : d;",
+                  "const errCode = (body && body.error) ? body.error.code : undefined;",
+                  "pm.test(\"PREP: EN_PROCESO (200)\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-TRN-010 · Cancelar una solicitud EN_PROCESO",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN_CLIENTE}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes/{{ID_SOLICITUD_I}}/cancelar",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes",
+                "{{ID_SOLICITUD_I}}",
+                "cancelar"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"motivo\": \"QA - cambio de planes\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let body = {}; try { body = pm.response.json(); } catch (e) {}",
+                  "const d = (body && body.data !== undefined) ? body.data : body;",
+                  "const s = (d && d.solicitud) ? d.solicitud : d;",
+                  "const errCode = (body && body.error) ? body.error.code : undefined;",
+                  "pm.test(\"409 Conflict\", function () { pm.response.to.have.status(409); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PREP · crear solicitud (ID_SOLICITUD_J)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN_CLIENTE}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"QA - TRN-011 (solicitud J)\",\n  \"descripcion\": \"Prueba QA automatizada\",\n  \"categoria\": \"PLOMERIA\",\n  \"direccion\": \"Av. Siempre Viva 742\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let body = {}; try { body = pm.response.json(); } catch (e) {}",
+                  "const d = (body && body.data !== undefined) ? body.data : body;",
+                  "const s = (d && d.solicitud) ? d.solicitud : d;",
+                  "const errCode = (body && body.error) ? body.error.code : undefined;",
+                  "pm.test(\"PREP: solicitud creada (201)\", function () { pm.response.to.have.status(201); });",
+                  "pm.environment.set(\"ID_SOLICITUD_J\", s.id);",
+                  "pm.test(\"PREP: la respuesta trae id\", function () { pm.expect(s.id).to.exist; });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-TRN-011a · Cancelar con motivo",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN_CLIENTE}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes/{{ID_SOLICITUD_J}}/cancelar",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes",
+                "{{ID_SOLICITUD_J}}",
+                "cancelar"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"motivo\": \"QA - cambio de planes\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let body = {}; try { body = pm.response.json(); } catch (e) {}",
+                  "const d = (body && body.data !== undefined) ? body.data : body;",
+                  "const s = (d && d.solicitud) ? d.solicitud : d;",
+                  "const errCode = (body && body.error) ? body.error.code : undefined;",
+                  "pm.test(\"200 OK\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Estado CANCELADA\", function () { pm.expect(s.estado).to.eql(\"CANCELADA\"); });",
+                  "pm.test(\"fechaCancelacion y motivoCancelacion cargados\", function () { pm.expect(s.fechaCancelacion).to.exist; pm.expect(s.motivoCancelacion).to.exist; });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-TRN-011b · El listado del cliente la muestra CANCELADA",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN_CLIENTE}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let body = {}; try { body = pm.response.json(); } catch (e) {}",
+                  "const d = (body && body.data !== undefined) ? body.data : body;",
+                  "const s = (d && d.solicitud) ? d.solicitud : d;",
+                  "const errCode = (body && body.error) ? body.error.code : undefined;",
+                  "pm.test(\"200 OK\", function () { pm.response.to.have.status(200); });",
+                  "const list = Array.isArray(d) ? d : (d.items || d.solicitudes || []);",
+                  "pm.test(\"J figura CANCELADA\", function () { const x = list.find(i => i.id === pm.environment.get(\"ID_SOLICITUD_J\")); pm.expect(x).to.exist; pm.expect(x.estado).to.eql(\"CANCELADA\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-TRN-012 · Historial de cambios de estado",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN_CLIENTE}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes/{{ID_SOLICITUD_C}}/historial",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes",
+                "{{ID_SOLICITUD_C}}",
+                "historial"
+              ]
+            },
+            "description": "Usa la solicitud C (creada y aceptada). Verificar a mano quién hizo cada cambio (cambiadoPor)."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let body = {}; try { body = pm.response.json(); } catch (e) {}",
+                  "const d = (body && body.data !== undefined) ? body.data : body;",
+                  "const s = (d && d.solicitud) ? d.solicitud : d;",
+                  "const errCode = (body && body.error) ? body.error.code : undefined;",
+                  "pm.test(\"200 OK\", function () { pm.response.to.have.status(200); });",
+                  "const h = Array.isArray(d) ? d : (d.items || d.historial || []);",
+                  "pm.test(\"Hay registros\", function () { pm.expect(h.length).to.be.above(0); });",
+                  "pm.test(\"El primero tiene estadoAnterior null\", function () { pm.expect(h[0].estadoAnterior === null || h[0].estadoAnterior === undefined).to.be.true; });",
+                  "pm.test(\"Orden ascendente por fechaCambio\", function () { for (let i = 1; i < h.length; i++) { pm.expect(new Date(h[i].fechaCambio) >= new Date(h[i-1].fechaCambio)).to.be.true; } });",
+                  "pm.test(\"El último estado es ACEPTADA\", function () { pm.expect(h[h.length-1].estadoNuevo).to.eql(\"ACEPTADA\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PREP · crear solicitud (ID_SOLICITUD_K)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN_CLIENTE}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"QA - TRN-013 (solicitud K)\",\n  \"descripcion\": \"Prueba QA automatizada\",\n  \"categoria\": \"GAS\",\n  \"direccion\": \"Av. Siempre Viva 742\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let body = {}; try { body = pm.response.json(); } catch (e) {}",
+                  "const d = (body && body.data !== undefined) ? body.data : body;",
+                  "const s = (d && d.solicitud) ? d.solicitud : d;",
+                  "const errCode = (body && body.error) ? body.error.code : undefined;",
+                  "pm.test(\"PREP: solicitud creada (201)\", function () { pm.response.to.have.status(201); });",
+                  "pm.environment.set(\"ID_SOLICITUD_K\", s.id);",
+                  "pm.test(\"PREP: la respuesta trae id\", function () { pm.expect(s.id).to.exist; });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-TRN-013a · El Admin cancela la solicitud de un cliente",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN_ADMIN}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes/{{ID_SOLICITUD_K}}/cancelar",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes",
+                "{{ID_SOLICITUD_K}}",
+                "cancelar"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"motivo\": \"QA - cancelación por administración\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let body = {}; try { body = pm.response.json(); } catch (e) {}",
+                  "const d = (body && body.data !== undefined) ? body.data : body;",
+                  "const s = (d && d.solicitud) ? d.solicitud : d;",
+                  "const errCode = (body && body.error) ? body.error.code : undefined;",
+                  "pm.test(\"200 OK\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Estado CANCELADA\", function () { pm.expect(s.estado).to.eql(\"CANCELADA\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-TRN-013b · El cliente ve el cambio",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN_CLIENTE}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let body = {}; try { body = pm.response.json(); } catch (e) {}",
+                  "const d = (body && body.data !== undefined) ? body.data : body;",
+                  "const s = (d && d.solicitud) ? d.solicitud : d;",
+                  "const errCode = (body && body.error) ? body.error.code : undefined;",
+                  "pm.test(\"200 OK\", function () { pm.response.to.have.status(200); });",
+                  "const list = Array.isArray(d) ? d : (d.items || d.solicitudes || []);",
+                  "pm.test(\"K figura CANCELADA\", function () { const x = list.find(i => i.id === pm.environment.get(\"ID_SOLICITUD_K\")); pm.expect(x).to.exist; pm.expect(x.estado).to.eql(\"CANCELADA\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-TRN-014a · Filtros estado + categoría (Admin)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN_ADMIN}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes?estado=PENDIENTE&categoria=GAS",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes"
+              ],
+              "query": [
+                {
+                  "key": "estado",
+                  "value": "PENDIENTE"
+                },
+                {
+                  "key": "categoria",
+                  "value": "GAS"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let body = {}; try { body = pm.response.json(); } catch (e) {}",
+                  "const d = (body && body.data !== undefined) ? body.data : body;",
+                  "const s = (d && d.solicitud) ? d.solicitud : d;",
+                  "const errCode = (body && body.error) ? body.error.code : undefined;",
+                  "pm.test(\"200 OK\", function () { pm.response.to.have.status(200); });",
+                  "const list = Array.isArray(d) ? d : (d.items || d.solicitudes || []);",
+                  "pm.test(\"Todas PENDIENTE y GAS\", function () { list.forEach(x => { pm.expect(x.estado).to.eql(\"PENDIENTE\"); pm.expect(x.categoria).to.eql(\"GAS\"); }); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-TRN-014b · Límite máximo de paginación (limit=101)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN_ADMIN}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes?limit=101",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "101"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let body = {}; try { body = pm.response.json(); } catch (e) {}",
+                  "const d = (body && body.data !== undefined) ? body.data : body;",
+                  "const s = (d && d.solicitud) ? d.solicitud : d;",
+                  "const errCode = (body && body.error) ? body.error.code : undefined;",
+                  "pm.test(\"200 (limitado a 100) o 400; nunca 500\", function () { pm.expect(pm.response.code).to.be.oneOf([200, 400]); });",
+                  "if (pm.response.code === 200) { const list = Array.isArray(d) ? d : (d.items || d.solicitudes || []); pm.test(\"No devuelve más de 100\", function () { pm.expect(list.length).to.be.at.most(100); }); }"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "description": "Correr la carpeta en orden (Runner): cada caso usa solicitudes que prepara el PREP anterior."
+    },
+    {
+      "name": "05 · REGRESIÓN (API-REG-001 y 002)",
+      "item": [
+        {
+          "name": "API-REG-001a · Registro Cliente",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/auth/register",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rol\": \"CLIENTE\",\n  \"nombre\": \"QA Regresión\",\n  \"email\": \"{{EMAIL_REG_R1}}\",\n  \"password\": \"Abcd1234\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.environment.set(\"EMAIL_REG_R1\", \"qa.reg.cli.\" + Date.now() + \"@example.com\");"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let body = {}; try { body = pm.response.json(); } catch (e) {}",
+                  "const d = (body && body.data !== undefined) ? body.data : body;",
+                  "const s = (d && d.solicitud) ? d.solicitud : d;",
+                  "const errCode = (body && body.error) ? body.error.code : undefined;",
+                  "pm.test(\"201 Created\", function () { pm.response.to.have.status(201); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-REG-001b · Registro Técnico",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/auth/register",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rol\": \"TECNICO\",\n  \"nombre\": \"QA Regresión\",\n  \"email\": \"{{EMAIL_REG_R2}}\",\n  \"password\": \"Abcd1234\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.environment.set(\"EMAIL_REG_R2\", \"qa.reg.tec.\" + Date.now() + \"@example.com\");"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let body = {}; try { body = pm.response.json(); } catch (e) {}",
+                  "const d = (body && body.data !== undefined) ? body.data : body;",
+                  "const s = (d && d.solicitud) ? d.solicitud : d;",
+                  "const errCode = (body && body.error) ? body.error.code : undefined;",
+                  "pm.test(\"201 Created\", function () { pm.response.to.have.status(201); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-REG-001c · Email repetido",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/auth/register",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rol\": \"CLIENTE\",\n  \"nombre\": \"QA Regresión\",\n  \"email\": \"{{EMAIL_REG_R1}}\",\n  \"password\": \"Abcd1234\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let body = {}; try { body = pm.response.json(); } catch (e) {}",
+                  "const d = (body && body.data !== undefined) ? body.data : body;",
+                  "const s = (d && d.solicitud) ? d.solicitud : d;",
+                  "const errCode = (body && body.error) ? body.error.code : undefined;",
+                  "pm.test(\"409 Conflict\", function () { pm.response.to.have.status(409); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-REG-001d · Rol ADMIN",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/auth/register",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rol\": \"ADMIN\",\n  \"nombre\": \"QA Regresión\",\n  \"email\": \"qa.reg.adm@example.com\",\n  \"password\": \"Abcd1234\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let body = {}; try { body = pm.response.json(); } catch (e) {}",
+                  "const d = (body && body.data !== undefined) ? body.data : body;",
+                  "const s = (d && d.solicitud) ? d.solicitud : d;",
+                  "const errCode = (body && body.error) ? body.error.code : undefined;",
+                  "pm.test(\"400 Bad Request\", function () { pm.response.to.have.status(400); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-REG-002a · Login Cliente",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/auth/login",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"cliente.qa@example.com\",\n  \"password\": \"{{PASSWORD_QA}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let body = {}; try { body = pm.response.json(); } catch (e) {}",
+                  "const d = (body && body.data !== undefined) ? body.data : body;",
+                  "const s = (d && d.solicitud) ? d.solicitud : d;",
+                  "const errCode = (body && body.error) ? body.error.code : undefined;",
+                  "pm.test(\"200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Rol CLIENTE\", function () { pm.expect(d.usuario.rol).to.eql(\"CLIENTE\"); });",
+                  "pm.test(\"Devuelve token\", function () { pm.expect(d.token).to.be.a(\"string\").and.not.empty; });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-REG-002b · Login Técnico",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/auth/login",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"tecnico.qa@example.com\",\n  \"password\": \"{{PASSWORD_TEC}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let body = {}; try { body = pm.response.json(); } catch (e) {}",
+                  "const d = (body && body.data !== undefined) ? body.data : body;",
+                  "const s = (d && d.solicitud) ? d.solicitud : d;",
+                  "const errCode = (body && body.error) ? body.error.code : undefined;",
+                  "pm.test(\"200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Rol TECNICO\", function () { pm.expect(d.usuario.rol).to.eql(\"TECNICO\"); });",
+                  "pm.test(\"Devuelve token\", function () { pm.expect(d.token).to.be.a(\"string\").and.not.empty; });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-REG-002c · Login Admin",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/auth/login",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin.qa@example.com\",\n  \"password\": \"{{PASSWORD_ADM}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let body = {}; try { body = pm.response.json(); } catch (e) {}",
+                  "const d = (body && body.data !== undefined) ? body.data : body;",
+                  "const s = (d && d.solicitud) ? d.solicitud : d;",
+                  "const errCode = (body && body.error) ? body.error.code : undefined;",
+                  "pm.test(\"200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Rol ADMIN\", function () { pm.expect(d.usuario.rol).to.eql(\"ADMIN\"); });",
+                  "pm.test(\"Devuelve token\", function () { pm.expect(d.token).to.be.a(\"string\").and.not.empty; });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-REG-002d · Contraseña incorrecta",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/auth/login",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"cliente.qa@example.com\",\n  \"password\": \"ClaveIncorrecta123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let body = {}; try { body = pm.response.json(); } catch (e) {}",
+                  "const d = (body && body.data !== undefined) ? body.data : body;",
+                  "const s = (d && d.solicitud) ? d.solicitud : d;",
+                  "const errCode = (body && body.error) ? body.error.code : undefined;",
+                  "pm.test(\"401\", function () { pm.response.to.have.status(401); });",
+                  "pm.test(\"Sin token en la respuesta\", function () { pm.expect(d && d.token).to.be.undefined; });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-REG-002e · Email inexistente",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/auth/login",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"noexiste.qa@example.com\",\n  \"password\": \"{{PASSWORD_QA}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let body = {}; try { body = pm.response.json(); } catch (e) {}",
+                  "const d = (body && body.data !== undefined) ? body.data : body;",
+                  "const s = (d && d.solicitud) ? d.solicitud : d;",
+                  "const errCode = (body && body.error) ? body.error.code : undefined;",
+                  "pm.test(\"401\", function () { pm.response.to.have.status(401); });",
+                  "pm.test(\"Sin token en la respuesta\", function () { pm.expect(d && d.token).to.be.undefined; });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
