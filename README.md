@@ -29,15 +29,28 @@ Solicitar las credenciales de prueba al equipo por un canal privado. Utilizar da
 | Axios, Context API | JWT, bcryptjs, Zod | Git, GitHub |
 | pnpm, Oxlint | npm | |
 
-## Estado de entrega
+## Estado de entrega — cierre del 30/11/2026
 
-El entorno de demostración cuenta con autenticación real y pruebas funcionales del circuito cliente–técnico–administrador. Las correcciones de acceso por roles y navegación directa están disponibles en dicho entorno; la validación formal de QA (KAN-266, KAN-267 y KAN-268) permanece pendiente. QA debe confirmar también el comportamiento 403 frente a los criterios de redirección originales.
+El entorno oficial de demostración utiliza autenticación real y permite recorrer el circuito **cliente–técnico–administrador**. Las correcciones de control de acceso por roles y navegación directa se encuentran disponibles en el entorno de demostración.
 
-El despliegue de demostración incluye correcciones de integración que pueden no estar incorporadas a `main`. No se afirma que la rama principal reproduzca exactamente el entorno desplegado. Se mantiene el congelamiento de código para la presentación.
+El equipo de QA informó la ejecución y entrega de las pruebas asignadas. Su documentación final se incorporó a `main` mediante el **[PR #23](https://github.com/Talently-Lab/S2616-UrbanFix/pull/23)**. Los resultados, las evidencias y las observaciones —incluidas las relativas al comportamiento de acceso denegado **403** frente a los criterios originales de redirección— deben consultarse en los [informes de QA](./qa/reportes/). **Prueba ejecutada no implica necesariamente prueba aprobada**: los resultados específicos se detallan en dichos informes.
 
-## Mejoras y validaciones pendientes
+**Alcance de la entrega:** el despliegue de demostración puede incluir correcciones de integración aún no incorporadas a `main`; por lo tanto, no se garantiza que la rama principal reproduzca exactamente el entorno publicado. El código de la aplicación se mantiene sin modificaciones para el cierre de la presentación.
 
-- Telemetría (KAN-234): propuesta post-MVP, pendiente de confirmar el receptor Backend.
+## Documentación de calidad (QA)
+
+La carpeta [`qa/`](./qa/) contiene los materiales de la entrega final:
+
+- [Plan de pruebas](./qa/plan-de-pruebas/): casos y criterios de validación.
+- [Reportes](./qa/reportes/): resultados, incidencias, observaciones e informe final.
+- [Evidencias](./qa/evidencias/): registros de las pruebas realizadas.
+- [Postman](./qa/postman/): colección de solicitudes y plantilla de entorno para las verificaciones de API.
+
+Consultar el [README de QA](./qa/README.md) para la organización y el uso de estos recursos. Las tareas de seguridad y navegación documentadas incluyen **KAN-266, KAN-267 y KAN-268**.
+
+## Mejoras posteriores al MVP y verificaciones adicionales
+
+- Telemetría (KAN-234): propuesta post-MVP; su implementación e integración requieren coordinación con Backend.
 - Estadísticas administrativas: integración con Backend post-MVP; los conteos actuales pueden estar limitados por la paginación.
 - Railway: entorno alternativo pendiente de validación autenticada.
 - Pagos integrados y chat en tiempo real: fuera del alcance del MVP.
@@ -55,36 +68,40 @@ Plataforma web tipo SPA que permite:
 - Técnicos: consultar solicitudes, aceptar trabajos e iniciar y finalizar servicios.
 - Administrador: panel básico de gestión.
 - Consumo de API REST.
-- Despliegue en producción.
+- Despliegue del entorno de demostración.
 
 ## Fuera de alcance
 - Pagos integrados.
 - Chat en tiempo real.
 
 ## Objetivo técnico
-Demostrar una SPA completa con autenticación, manejo de múltiples roles, consumo de API REST y despliegue en producción, como evidencia de perfil junior full-stack.
+Demostrar una SPA con autenticación, manejo de múltiples roles, consumo de API REST y despliegue web, como resultado del trabajo colaborativo de un equipo multidisciplinario.
 
 ## Documentación
 Información detallada del proyecto en Confluence: [CUF - Wiki del proyecto](https://stefaniasanudo.atlassian.net/wiki/spaces/CUF/overview)
 Inventario de componentes visuales (tablero Kanban): [COMPONENTES.md](./COMPONENTES.md)
+
+Entrega final de pruebas: [documentación de QA](./qa/README.md)
 
 </details>
 
 <details>
 <summary>👥 Equipo y roles</summary>
 
-## Integrantes
+## Integrantes y responsabilidades
 
-| Rol | Integrantes |
-|---|---|
-| Data Analyst | Matías |
-| Backend | Gonzalo, Julián |
-| Frontend | Erika, Cristina Carrizo |
-| UX/UI | Carina |
-| Tester QA | Lorena |
-| PM | Stefanía |
+| Área | Integrantes | Responsabilidad principal |
+|---|---|---|
+| Project Management | Stefanía Sañudo | Coordinación, planificación y seguimiento de la entrega. |
+| Frontend | Erika Helfenstern, Cristina Noemí Carrizo | Interfaz, navegación e integración con la API. |
+| Backend | Gonzalo, Julián | API REST, autenticación y lógica del servidor. |
+| Data Analytics | Matías | Análisis y documentación de datos. |
+| UX/UI | Carina Luna | Experiencia de usuario, diseño visual y componentes. |
+| QA | Lorena Delgado | Planificación, ejecución y documentación de pruebas. |
 
-Los contactos y accesos de prueba se comparten por los canales internos del equipo.
+Los nombres se presentan con el nivel de detalle confirmado en la documentación disponible. Las colaboraciones entre áreas se reflejan en los aportes y registros del proyecto.
+
+Los contactos, credenciales y accesos de prueba se comparten únicamente por los canales internos autorizados.
 
 </details>
 
@@ -124,7 +141,7 @@ Copiar `.env.example` a `.env`:
 | `VITE_API_URL` | URL base de la API REST para axios. Default `http://localhost:3001/api` |
 | `VITE_MOCK_AUTH` | `false`: autenticación real en el entorno de demo. `true`: modo simulado para desarrollo local. Verificar el valor por defecto de la rama utilizada. |
 
-## Arquitectura frontend (base documentada en Semana 2)
+## Arquitectura frontend (base documentada desde Semana 2)
 
 ### Estructura de carpetas
 
@@ -196,7 +213,7 @@ borde de campos con `border-input` (nunca `border`, no alcanza el contraste).
 **Va en contexto global (`src/context`):**
 - **Sesión/Auth** (`AuthContext`): usuario, rol, `status` (`idle`/`loading`/`error`/`authenticated`), `login`, `register`, `logout`. Necesario en el navbar, los guards de ruta y cualquier llamada autenticada.
 - **Toasts** (`ToastProvider`): feedback global de éxito/error.
-- *(Pendiente cuando haya backend: el carrito de trabajo/ofertas si el flujo lo requiere.)*
+- *(Extensión futura, si el flujo lo requiere: estado compartido de ofertas o trabajos.)*
 
 **Se queda en estado local (useState en la página/componente):**
 - Formularios (login, registro, nueva solicitud): los campos se resetean al navegar.
@@ -211,7 +228,7 @@ Regla general: si dos componentes no emparentados necesitan el mismo dato, va a 
 - **AuthContext con mock** (`services/auth.js`): para desarrollo local, `VITE_MOCK_AUTH=true` simula login/register/me (misma API que la real). El token de la sesión se guarda en `localStorage` (`urbanfix.session`) y el interceptor de axios lo adjunta automáticamente.
 - **Tailwind CSS v4** vía plugin `@tailwindcss/vite` (sin `tailwind.config.js`).
 - **Tokens de UX/UI aplicados** (Semana 3): el sistema de diseño base vive en `src/index.css` como `@theme`; los componentes de `components/ui` ya usan los tokens, el foco de 2 px, los 44 px mínimos y la etiqueta visible. **Recibido también el inventario oficial de componentes** (`data/06-inventario-de-componentes.md`).
-- **Registro histórico de pendientes de diseño (UX/UI, Semana 3)**: Home pública, dashboards, detalle de solicitud, tablas de admin (D5–D6), paginación (D9) y sidebar por rol (C03); ya aplicados los listados de cliente/técnico, `SolicitudCard`, `FilterChips`, el menú "Nombre ▾" del navbar y Nueva solicitud. Ver [data/07-pendientes-de-diseno.md](./data/07-pendientes-de-diseno.md) (el avance de implementación está en [COMPONENTES.md](./COMPONENTES.md)).
+- **Registro histórico de diseño (UX/UI, Semana 3)**: Home pública, dashboards, detalle de solicitud, tablas de admin (D5–D6), paginación (D9) y sidebar por rol (C03); ya aplicados los listados de cliente/técnico, `SolicitudCard`, `FilterChips`, el menú "Nombre ▾" del navbar y Nueva solicitud. Ver [data/07-pendientes-de-diseno.md](./data/07-pendientes-de-diseno.md) (el avance de implementación está en [COMPONENTES.md](./COMPONENTES.md)).
 
 ## Integración con la API (Semana 3)
 
@@ -231,6 +248,6 @@ El frontend se adaptó al contrato del backend (`backend/docs/API_CONTRACT.md`) 
 
 API REST con Node.js, Express, Prisma y PostgreSQL. Consultar la [guía de Backend](./backend/README.md) y el [contrato de API](./backend/docs/API_CONTRACT.md).
 
-Backend utiliza npm y dispone de `package-lock.json`. Las instrucciones de migraciones, seed y Docker de la guía requieren confirmación del equipo Backend antes de ejecutarse. Configurar `DATABASE_URL`, `PORT`, `JWT_SECRET` y `JWT_EXPIRES_IN` en un archivo local no versionado. No utilizar credenciales ni bases de datos del entorno de demostración para pruebas locales.
+El backend utiliza npm y dispone de `package-lock.json`. Las instrucciones de migraciones, seed y Docker de la guía requieren confirmación del equipo Backend antes de ejecutarse. Configurar `DATABASE_URL`, `PORT`, `JWT_SECRET` y `JWT_EXPIRES_IN` en un archivo local no versionado. No utilizar credenciales ni bases de datos del entorno de demostración para pruebas locales.
 
 </details>
