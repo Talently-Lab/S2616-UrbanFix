@@ -93,15 +93,11 @@ Entrega final de pruebas: [documentación de QA](./qa/README.md)
 | Área | Integrantes | Responsabilidad principal |
 |---|---|---|
 | Project Management | Stefanía Sañudo | Coordinación, planificación y seguimiento de la entrega. |
-| Frontend | Erika Helfenstern, Cristina Noemí Carrizo | Interfaz, navegación e integración con la API. |
-| Backend | Gonzalo, Julián | API REST, autenticación y lógica del servidor. |
-| Data Analytics | Matías | Análisis y documentación de datos. |
-| UX/UI | Carina Luna | Experiencia de usuario, diseño visual y componentes. |
+| Frontend | Erika Helfenstern, Cristina Noemí Carrizo | Desarrollo de interfaces, navegación e integración con la API. |
+| Backend | Gonzalo Carrillo, Julián Falcón | API REST, autenticación y lógica del servidor. |
+| Data Analytics | Matías Hernández | Análisis y documentación de datos. |
+| UX/UI | Carina Alejandra Luna | Experiencia de usuario, diseño visual y componentes. |
 | QA | Lorena Delgado | Planificación, ejecución y documentación de pruebas. |
-
-Los nombres se presentan con el nivel de detalle confirmado en la documentación disponible. Las colaboraciones entre áreas se reflejan en los aportes y registros del proyecto.
-
-Los contactos, credenciales y accesos de prueba se comparten únicamente por los canales internos autorizados.
 
 </details>
 
